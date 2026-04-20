@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Device Manager</title>
+
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+  <h2 class="mb-3">Device Manager</h2>
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <form th:action="@{/device/search}" class="form-inline">
+
+        <input type="text"
+               name="keyword"
+               class="form-control mr-2"
+               placeholder="Search name or brand"
+               th:value="${keyword}">
+
+        <button class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </div>
+  <a th:href="@{/device/view-add}" class="btn btn-success mb-3">
+    + Add Device
+  </a>
+
+  <table class="table table-bordered table-hover text-center">
+
+    <thead class="thead-dark">
+    <tr>
+      <th>STT</th>
+      <th>Name</th>
+      <th>Brand</th>
+      <th>Price</th>
+      <th>Image</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <tr th:each="d, iter : ${devices}">
+
+      <td th:text="${iter.count}"></td>
+
+      <td th:text="${d.deviceName}"></td>
+
+      <td th:text="${d.brand}"></td>
+
+      <td th:text="${d.price}"></td>
+
+      <td>
+        <img th:if="${d.deviceImage != null}"
+             th:src="@{${d.deviceImage}}"
+             width="70"
+             class="rounded">
+      </td>
+
+      <td>
+        <a th:href="@{|/device/view-edit/${d.id}|}"
+           class="btn btn-warning btn-sm">
+          Edit
+        </a>
+
+        <a th:href="@{|/device/delete/${d.id}|}"
+           onclick="return confirm('Delete this device?')"
+           class="btn btn-danger btn-sm">
+          Delete
+        </a>
+      </td>
+
+    </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
